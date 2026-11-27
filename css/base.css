@@ -1,0 +1,380 @@
+/* ─── Design Tokens ─────────────────────────────────── */
+:root {
+  --in-oklab: ;
+  --in-oklch: ;
+  --gold: #c9a84c;
+  --gold-bright: #f2ca66;
+  --gold-dim: rgba(201, 168, 76, .18);
+  --crimson: #e50914;
+  --crimson-glow: rgba(229, 9, 20, .35);
+  --deep: #0a0a0f;
+  --deep2: #101016;
+  --glass: rgba(255, 255, 255, .05);
+  --glass-border: rgba(255, 255, 255, .14);
+  --lg-blur: blur(24px) saturate(160%) brightness(1.04);
+  --lg-lens-blur: blur(18px) saturate(180%) brightness(1.1);
+  --lg-surface: linear-gradient(180deg var(--in-oklab), rgba(255, 255, 255, .1) 0%, rgba(255, 255, 255, .03) 50%, rgba(255, 255, 255, .06) 100%);
+  --lg-shadow:
+    0 12px 32px rgba(0, 0, 0, .44),
+    0 2px 8px rgba(0, 0, 0, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .36),
+    inset 0 -1px 0 rgba(255, 255, 255, .1);
+  --text-primary: #ffffff;
+  --text-muted: #8a8a9a;
+  --text-soft: #c7c6cd;
+  --display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --body: 'Outfit', 'Avenir Next', system-ui, sans-serif;
+  --gutter: clamp(22px, 6vw, 108px);
+  --nav-height: 84px;
+  --card-width: clamp(160px, 14vw, 210px);
+  --gap: clamp(14px, 1.4vw, 24px);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 18px);
+  scrollbar-color: #55515a var(--deep);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  background: var(--deep);
+  color: var(--text-primary);
+  font: 400 16px/1.5 var(--body);
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, .78);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+.wordmark {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 10px;
+  z-index: 60;
+  padding: 10px 15px;
+  background: var(--deep);
+  transform: translateY(-160%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.frame {
+  width: min(100% - 2*var(--gutter), 1660px);
+  margin-inline: auto;
+}
+
+.no-script {
+  position: fixed;
+  z-index: 30;
+  inset: auto 12px 12px;
+  padding: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+  background: var(--deep);
+  text-align: center;
+}
+
+/* ─── SVG Symbol Bank ───────────────────────────────── */
+.symbol-bank {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 1.12em;
+  height: 1.12em;
+  display: inline-block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+/* ─── Ambient Background Orbs ──────────────────────── */
+.ambient {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .14;
+}
+
+.orb-1 {
+  width: 62vmax;
+  height: 62vmax;
+  background: radial-gradient(circle, #8b0000, transparent 68%);
+  left: -22%;
+  top: -14%;
+  animation: drift1 28s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 55vmax;
+  height: 55vmax;
+  background: radial-gradient(circle, #0d1b4b, transparent 66%);
+  right: -20%;
+  top: 8%;
+  animation: drift2 32s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 50vmax;
+  height: 50vmax;
+  background: radial-gradient(circle, #c9a84c, transparent 66%);
+  bottom: -48%;
+  left: 28%;
+  animation: drift3 24s ease-in-out infinite alternate;
+}
+
+.orb-4 {
+  width: 38vmax;
+  height: 38vmax;
+  background: radial-gradient(circle, #3d0012, transparent 68%);
+  right: 15%;
+  bottom: 10%;
+  opacity: .09;
+  animation: drift1 36s 8s ease-in-out infinite alternate;
+}
+
+@keyframes drift1 {
+  to {
+    transform: translate(10%, 12%) scale(1.18);
+    opacity: .08;
+  }
+}
+
+@keyframes drift2 {
+  to {
+    transform: translate(-8%, 10%) scale(1.14);
+    opacity: .09;
+  }
+}
+
+@keyframes drift3 {
+  to {
+    transform: translate(6%, -8%) scale(1.22);
+    opacity: .07;
+  }
+}
+
+/* ─── Cursor Glow ──────────────────────────────────── */
+.cursor-glow {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 320px;
+  z-index: 9;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .28s;
+  background: radial-gradient(circle, rgba(255, 255, 255, .035), transparent 68%);
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .cursor-glow {
+    display: block;
+  }
+}
+
+/* ─── Intro / Splash Screen ────────────────────────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: #08080c;
+  pointer-events: none;
+  animation: intro-out 1.6s .9s both;
+}
+
+.intro-lockup {
+  text-align: center;
+}
+
+.intro-word {
+  display: flex;
+  justify-content: center;
+  font: 400 clamp(72px, 11vw, 160px)/1 var(--display);
+  letter-spacing: .01em;
+}
+
+.intro-word span {
+  display: inline-block;
+  animation: letter-drop .55s cubic-bezier(.17, .84, .32, 1.22) both;
+  animation-delay: calc(var(--i)*56ms);
+}
+
+.intro-word span:first-child {
+  color: var(--crimson);
+}
+
+.intro-rule {
+  width: 52px;
+  height: 1.5px;
+  margin: 12px auto 14px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: intro-detail .5s .62s both;
+}
+
+.intro-tag {
+  color: #dfbd67;
+  font-size: clamp(10px, 1.1vw, 14px);
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  animation: intro-detail .5s .74s both;
+}
+
+.intro-shine {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, rgba(201, 168, 76, .08), transparent 55%);
+  animation: intro-shine 1.6s ease-out both;
+}
+
+@keyframes letter-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-.58em) rotateX(-18deg);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes intro-detail {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes intro-out {
+  0%,
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-shine {
+  from {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+

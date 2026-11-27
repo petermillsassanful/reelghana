@@ -1,0 +1,514 @@
+/* ─── Dialogs / Modals ──────────────────────────────── */
+html.dialog-open,
+html.dialog-open body {
+  overflow: hidden;
+}
+
+dialog {
+  padding: 0;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 20px;
+  max-height: min(92vh, 960px);
+  max-height: min(92dvh, 960px);
+  width: min(960px, calc(100% - 40px));
+  max-width: none;
+  background:
+    radial-gradient(ellipse 75% 24% at 50% 0%, rgba(255, 255, 255, .1), transparent 72%),
+    linear-gradient(168deg var(--in-oklab), rgba(20, 20, 28, .88), rgba(14, 14, 20, .94));
+  backdrop-filter: blur(32px) saturate(170%) brightness(1.04);
+  -webkit-backdrop-filter: blur(32px) saturate(170%) brightness(1.04);
+  box-shadow:
+    0 40px 140px rgba(0, 0, 0, .9),
+    inset 0 1px 0 rgba(255, 255, 255, .24),
+    inset 0 -1px 0 rgba(255, 255, 255, .08);
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: .28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog {
+    transform: translateY(28px) scale(.96);
+  }
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: .28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(28px) scale(.96);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(0, 0, 0, .82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    @starting-style {
+      background-color: rgba(0, 0, 0, 0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: .1s;
+  }
+}
+
+.dialog-inner {
+  position: relative;
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.dialog-close {
+  position: sticky;
+  z-index: 6;
+  top: 16px;
+  float: right;
+  width: 38px;
+  height: 38px;
+  margin: 16px 16px -54px 0;
+  background:
+    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(255, 255, 255, .36), transparent 72%),
+    rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .24);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, .4),
+    inset 0 1px 0 rgba(255, 255, 255, .48);
+  transition: background .18s, border-color .18s, transform .18s;
+}
+
+.dialog-close:hover {
+  background:
+    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(255, 255, 255, .52), transparent 72%),
+    rgba(255, 255, 255, .18);
+  border-color: rgba(255, 255, 255, .42);
+}
+
+.dialog-close:active {
+  transform: scale(.92);
+}
+
+.dialog-close .icon {
+  width: 16px;
+}
+
+/* ── Detail Modal Layout ─────────────────────────────── */
+.detail-layout {
+  display: grid;
+  grid-template-columns: clamp(210px, 26vw, 270px) minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 32px);
+  align-items: start;
+}
+
+.detail-poster {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .08);
+  flex-shrink: 0;
+}
+
+.detail-text {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.detail-text h2,
+.utility-dialog h2,
+.browse-head h2,
+.trailer-title {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.02;
+  padding-right: 48px;
+  overflow-wrap: anywhere;
+  letter-spacing: .02em;
+}
+
+.tagline {
+  font-style: italic;
+  color: #d6b25e;
+  margin-top: 8px;
+  font-size: 15px;
+  font-family: var(--body);
+  font-weight: 400;
+}
+
+.detail-text .genre-tags {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-text .genre-tags .tag {
+  min-height: 0;
+  background:
+    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(255, 255, 255, .2), transparent 72%),
+    rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .2);
+  color: #e2e0ec;
+  font-size: 12.5px;
+  font-family: var(--body);
+  font-weight: 400;
+  padding: 4px 13px;
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.detail-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin: 16px 0;
+  font-size: 13.5px;
+  color: #c8c5d6;
+  font-family: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-meta-row .dm-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-meta-row .dm-icon {
+  display: inline-flex;
+  color: #8a8a9a;
+  font-size: 15px;
+}
+
+.detail-meta-row .dm-rating {
+  color: #f0c24b;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.detail-meta-row .dm-icon-star {
+  display: inline-flex;
+  color: #f0c24b;
+  font-size: 15px;
+}
+
+.body-copy {
+  color: #c8c5d6;
+  line-height: 1.65;
+  font-size: 14.5px;
+  font-family: var(--body);
+}
+
+.detail-trailer-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(180deg var(--in-oklab), #ed1621, #c90812);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 10px;
+  padding: 13px 26px;
+  font-family: var(--body);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin: 22px 0 0;
+  transition: background .18s, transform .15s, box-shadow .18s;
+  box-shadow:
+    0 8px 24px rgba(229, 9, 20, .35),
+    inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+
+.detail-trailer-btn:hover {
+  background: linear-gradient(180deg var(--in-oklab), #f7202b, #d80b16);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px rgba(229, 9, 20, .5),
+    inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+
+.detail-trailer-btn:active {
+  transform: translateY(0) scale(.97);
+}
+
+.detail-trailer-btn .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Cast Row */
+.cast-block {
+  margin-top: 26px;
+}
+
+.cast-block h3 {
+  font-size: 20px;
+  font-family: var(--display);
+  letter-spacing: .06em;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.cast-row {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  padding: 2px 0 6px;
+  margin: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cast-row::-webkit-scrollbar {
+  display: none;
+}
+
+.cast-row li {
+  width: 72px;
+  flex: none;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.3;
+  font-family: var(--body);
+  color: #cac7d8;
+}
+
+.headshot {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  width: 62px;
+  height: 62px;
+  border: 1.5px solid rgba(255, 255, 255, .15);
+  border-radius: 50%;
+  margin: 0 auto 8px;
+  background: #23202d;
+  color: #e0bc6b;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.headshot img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.cast-name {
+  display: block;
+  font-size: 11.5px;
+  color: #dcd9e6;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cast-row small {
+  display: block;
+  color: #9a96a8;
+  margin-top: 2px;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail-note,
+.browse-note {
+  font-size: 12px;
+  color: #b7b3bf;
+  margin-top: 14px;
+}
+
+/* Browse Dialog */
+.browse-dialog {
+  width: min(1160px, calc(100% - 48px));
+}
+
+.browse-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 22px var(--gap);
+}
+
+.browse-head h2 {
+  margin: 6px 0 14px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tabs button {
+  padding: 6px 15px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  color: var(--text-soft);
+  font-size: 13px;
+  transition: background .18s, border-color .18s;
+}
+
+.tabs button[aria-pressed="true"] {
+  background: rgba(201, 168, 76, .18);
+  color: #f2d78d;
+  border-color: rgba(190, 161, 84, .65);
+}
+
+.load-more {
+  display: flex;
+  margin: 24px auto 0;
+}
+
+/* Utility Dialog */
+.utility-dialog {
+  width: min(490px, calc(100% - 36px));
+}
+
+.utility-dialog .body-copy {
+  margin: 14px 0 0;
+}
+
+.utility-dialog label {
+  display: block;
+  margin: 19px 0 8px;
+  font-size: 14px;
+}
+
+.field {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: 9px;
+  background: #0d0d13;
+  font-size: 14px;
+  transition: border-color .22s;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.form-status {
+  color: #efca83;
+  font-size: 13px;
+  margin-top: 11px;
+}
+
+/* Trailer Dialog */
+.trailer-dialog {
+  width: min(1020px, calc(100% - 36px));
+}
+
+.trailer-inner {
+  padding: 20px;
+}
+
+.trailer-title {
+  padding: 4px 52px 18px 4px;
+  font-size: clamp(22px, 2.9vw, 36px);
+}
+
+.trailer-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #050505;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, .7);
+}
+
+.trailer-stage .video-frame,
+.trailer-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  opacity: 0;
+  transition: opacity .24s ease;
+}
+
+.trailer-stage.is-ready .video-frame,
+.trailer-stage.is-ready iframe {
+  opacity: 1;
+}
+
+.trailer-checking {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 14px;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .06), rgba(5, 5, 8, .92));
+  transition: opacity .22s ease, visibility .22s ease;
+}
+
+.trailer-stage.is-ready .trailer-checking {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 11px;
+  background: #050505;
+  display: block;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, .7);
+}
+
+.video-link {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 12px;
+  color: #e7c573;
+  font-size: 13px;
+}
+
