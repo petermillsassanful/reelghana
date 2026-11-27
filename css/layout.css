@@ -782,9 +782,9 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
-  color: #6e6b7e;
-  font-size: 12px;
+  gap: 14px;
+  color: #9c98ad;
+  font-size: 13px;
 }
 
 .foot-legal-links {
@@ -793,16 +793,30 @@
 }
 
 .foot-credit {
-  color: #b7b3c8;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(255, 255, 255, .24);
-  transition: color .2s, text-decoration-color .2s;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 201, 84, .45);
+  background: rgba(240, 201, 84, .1);
+  color: #f4d378;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-decoration: none;
+  transition: color .2s, background .2s, border-color .2s, transform .2s, box-shadow .2s;
 }
 
-.foot-credit:hover,
+.foot-credit:hover {
+  color: #fff;
+  background: rgba(240, 201, 84, .2);
+  border-color: rgba(240, 201, 84, .85);
+  box-shadow: 0 6px 20px rgba(240, 201, 84, .16);
+  transform: translateY(-1px);
+}
+
 .foot-legal-links :is(a, button):hover {
   color: var(--gold-bright);
-  text-decoration-color: var(--gold-bright);
 }
 
