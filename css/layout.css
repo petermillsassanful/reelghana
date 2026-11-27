@@ -792,7 +792,17 @@
   gap: 20px;
 }
 
+.foot-credit {
+  color: #b7b3c8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, .24);
+  transition: color .2s, text-decoration-color .2s;
+}
+
+.foot-credit:hover,
 .foot-legal-links :is(a, button):hover {
-  color: #9d9aae;
+  color: var(--gold-bright);
+  text-decoration-color: var(--gold-bright);
 }
 
